@@ -31,6 +31,7 @@
                     <input type="text" id="bookTitle" placeholder="Book Title" class="p-3 border rounded-md focus:ring-2 focus:ring-indigo-500 focus:outline-none" required>
                     <input type="text" id="bookAuthor" placeholder="Author" class="p-3 border rounded-md focus:ring-2 focus:ring-indigo-500 focus:outline-none" required>
                     <input type="text" id="bookGenre" placeholder="Genre" class="p-3 border rounded-md focus:ring-2 focus:ring-indigo-500 focus:outline-none" required>
+                    <input type="url" id="bookPhoto" placeholder="Photo URL (optional)" class="p-3 border rounded-md focus:ring-2 focus:ring-indigo-500 focus:outline-none">
                     <button type="submit" class="md:col-span-1 lg:col-span-1 bg-indigo-600 text-white p-3 rounded-md hover:bg-indigo-700 transition duration-300">Add Book</button>
                 </form>
             </div>
@@ -71,14 +72,14 @@
 
         // Sample book data based on common genres
         let books = [
-            { id: 1, title: "To Kill a Mockingbird", author: "Harper Lee", genre: "Classic", status: "Available" },
-            { id: 2, title: "1984", author: "George Orwell", genre: "Dystopian", status: "Available" },
-            { id: 3, title: "The Great Gatsby", author: "F. Scott Fitzgerald", genre: "Classic", status: "Borrowed" },
-            { id: 4, title: "The Hobbit", author: "J.R.R. Tolkien", genre: "Fantasy", status: "Available" },
-            { id: 5, title: "Pride and Prejudice", author: "Jane Austen", genre: "Romance", status: "Available" },
-            { id: 6, title: "Dune", author: "Frank Herbert", genre: "Science Fiction", status: "Available" },
-            { id: 7, title: "The Catcher in the Rye", author: "J.D. Salinger", genre: "Classic", status: "Borrowed" },
-            { id: 8, title: "Brave New World", author: "Aldous Huxley", genre: "Dystopian", status: "Available" }
+            { id: 1, title: "To Kill a Mockingbird", author: "Harper Lee", genre: "Classic", status: "Available", photo: "https://covers.openlibrary.org/b/id/8228691-L.jpg" },
+            { id: 2, title: "1984", author: "George Orwell", genre: "Dystopian", status: "Available", photo: "https://covers.openlibrary.org/b/id/7222246-L.jpg" },
+            { id: 3, title: "The Great Gatsby", author: "F. Scott Fitzgerald", genre: "Classic", status: "Borrowed", photo: "https://covers.openlibrary.org/b/id/7352165-L.jpg" },
+            { id: 4, title: "The Hobbit", author: "J.R.R. Tolkien", genre: "Fantasy", status: "Available", photo: "https://covers.openlibrary.org/b/id/6979861-L.jpg" },
+            { id: 5, title: "Pride and Prejudice", author: "Jane Austen", genre: "Romance", status: "Available", photo: "https://covers.openlibrary.org/b/id/8231856-L.jpg" },
+            { id: 6, title: "Dune", author: "Frank Herbert", genre: "Science Fiction", status: "Available", photo: "https://covers.openlibrary.org/b/id/8101356-L.jpg" },
+            { id: 7, title: "The Catcher in the Rye", author: "J.D. Salinger", genre: "Classic", status: "Borrowed", photo: "https://covers.openlibrary.org/b/id/8235116-L.jpg" },
+            { id: 8, title: "Brave New World", author: "Aldous Huxley", genre: "Dystopian", status: "Available", photo: "https://covers.openlibrary.org/b/id/8775112-L.jpg" }
         ];
 
         // Function to show modal message
@@ -105,6 +106,7 @@
                 card.className = `bg-white p-6 rounded-lg shadow-md flex flex-col justify-between transition transform hover:-translate-y-1`;
                 card.innerHTML = `
                     <div>
+                        <img src="${book.photo ? book.photo : 'https://via.placeholder.com/150x220?text=No+Image'}" alt="${book.title} cover" class="w-full h-44 object-cover rounded mb-4 border">
                         <h3 class="text-xl font-bold">${book.title}</h3>
                         <p class="text-gray-600">by ${book.author}</p>
                         <p class="text-sm text-gray-500 mt-1 mb-4">${book.genre}</p>
@@ -129,6 +131,7 @@
             const title = document.getElementById('bookTitle').value.trim();
             const author = document.getElementById('bookAuthor').value.trim();
             const genre = document.getElementById('bookGenre').value.trim();
+            const photo = document.getElementById('bookPhoto').value.trim();
 
             if (title && author && genre) {
                 const newBook = {
@@ -136,7 +139,8 @@
                     title,
                     author,
                     genre,
-                    status: 'Available'
+                    status: 'Available',
+                    photo: photo || ''
                 };
                 books.push(newBook);
                 renderBooks();
